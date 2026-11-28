@@ -4,7 +4,16 @@ trigger:
 pool:
   vmImage: 'ubuntu-latest'
 
-steps:
-- script: echo "Hello World"
-- script:  echo "Everyone"
+stages:
+- stage: Build
+  jobs:
+  - job: BuildJob
+    steps:
+    - script: echo Build
 
+
+- stage: Deploy
+  jobs:
+  - job: DeployJOb
+    steps:
+    - script: echo "Deploy"
